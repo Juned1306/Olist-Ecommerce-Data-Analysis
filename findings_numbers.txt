@@ -1,0 +1,128 @@
+
+======================================================================
+1. LOADING DATA
+======================================================================
+Loading CSV files from: D:\Python\Projects\new project\files
+All CSV files loaded successfully!
+
+======================================================================
+2. DATA OVERVIEW
+======================================================================
+orders: 99,441 rows | customers: 99,441 | order items: 112,650 | reviews: 99,224 | products: 32,951 | sellers: 3,095
+orders span 2016-09-04 to 2018-10-17
+
+Order status counts:
+order_status
+delivered      96478
+shipped         1107
+canceled         625
+unavailable      609
+invoiced         314
+processing       301
+created            5
+approved           2
+
+======================================================================
+3. DATA CLEANING
+======================================================================
+Missing values in the orders table:
+order_approved_at                 160
+order_delivered_carrier_date     1783
+order_delivered_customer_date    2965
+
+Delivered orders with a delivery date: 96,470 of 99,441 orders
+Reviews: 99,224 rows -> 98,673 after keeping latest review
+
+======================================================================
+4. MONTHLY REVENUE (DELIVERED ORDERS)
+======================================================================
+  month  orders   revenue
+2016-09       1    134.97
+2016-10     265  40325.11
+2016-12       1     10.90
+2017-01     750 111798.36
+2017-02    1653 234223.40
+2017-03    2546 359198.85
+2017-04    2303 340669.68
+2017-05    3545 489159.25
+2017-06    3135 421923.37
+2017-07    3872 481604.52
+2017-08    4193 554699.70
+2017-09    4150 607399.67
+2017-10    4478 648247.65
+2017-11    7288 987648.07
+2017-12    5513 726033.19
+2018-01    7069 924645.00
+2018-02    6555 826437.13
+2018-03    7003 953356.25
+2018-04    6798 973534.09
+2018-05    6749 977544.69
+2018-06    6096 855591.97
+2018-07    6156 867486.47
+2018-08    6351 838576.64
+
+Note: First and last months may contain partial data.
+
+======================================================================
+5. TOP PRODUCT CATEGORIES BY REVENUE
+======================================================================
+                          revenue  items_sold
+category                                     
+health_beauty          1233131.72        9465
+watches_gifts          1165898.98        5857
+bed_bath_table         1023434.76       10953
+sports_leisure          954673.55        8430
+computers_accessories   888613.62        7643
+furniture_decor         711927.69        8160
+housewares              615628.69        6795
+cool_stuff              610204.10        3718
+auto                    578849.35        4139
+toys                    471097.49        4029
+
+======================================================================
+6. DELIVERY DELAY VS REVIEW SCORE
+======================================================================
+Orders with both delivery date and review: 95,824
+
+                 orders  avg_review
+is_late                            
+on time / early   88163        4.29
+late               7661        2.57
+
+Share of reviewed delivered orders that arrived late: 8.0%
+
+                   orders  avg_review
+delay_bucket                         
+On time / early     88163        4.29
+Up to 3 days late    2636        3.77
+3-7 days late        1773        2.32
+Over 7 days late     3252        1.73
+
+Correlation between delivery_days and review_score: -0.334
+Correlation does not prove causation.
+
+======================================================================
+7. REPEAT CUSTOMERS
+======================================================================
+Unique customers with delivered orders: 93,350
+Customers with 2+ orders: 2,801 (3.00%)
+
+======================================================================
+8. TOP 3 SELLERS IN EACH OF THE 5 BIGGEST SELLER STATES
+======================================================================
+seller_state                        seller_id   revenue  rank_in_state
+          MG a1043bafd471dff536d0c462352beb48  99309.23              1
+          MG 25c5c91f63607446a97b143d2d535d31  54208.78              2
+          MG 7299e27ed73d2ad986de7f7c77d919fa  34107.44              3
+          PR ccc4bbb5f32a6ab2b7066a4130f114e3  72926.72              1
+          PR 522620dcb18a6b31cd7bdf73665113a9  56690.49              2
+          PR 77530e9772f57a62c906e1c21538ab82  45676.60              3
+          RJ 46dc3b2cc0980fb8ec44634e21d2718e 122811.38              1
+          RJ 620c87c171fb2a6dd6e8bb4dec959fc6 112461.50              2
+          RJ edb1ef5e36e0c8cd84eb3c9b003e486d  79144.90              3
+          SC 04308b1ee57b6625f47df1d56f00eedf  58991.80              1
+          SC eeb6de78f79159600292e314a77cbd18  43510.84              2
+          SC 712e6ed8aa4aa1fa65dab41fed5737e4  39385.00              3
+          SP 4869f7a5dfa277a7dca6462dcf3b52b2 226987.93              1
+          SP 4a3ca9315b744ce9f8e9374361493884 196882.12              2
+          SP fa1c13f2614d7b5c4749cbc52fecda94 190917.14              3
