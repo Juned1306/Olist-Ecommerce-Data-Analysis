@@ -1,71 +1,176 @@
-# E-commerce Sales & Delivery Analysis (Olist) – Project Kit
+# 🛒 Olist E-Commerce Sales & Delivery Analysis
 
-A weekend-sized data analyst portfolio project using SQL (MySQL), Python (Pandas) and charts.
+## 📌 Project Overview
 
-## What is in this kit
+This project analyzes real-world Brazilian e-commerce data
+from Olist to identify sales trends, customer purchasing
+behavior, delivery performance, and seller performance.
 
-| File | What it does |
-|---|---|
-| `load_to_mysql.py` | Loads the 8 Olist CSV files into MySQL, with date types and indexes |
-| `queries.sql` | 6 MySQL queries: revenue, categories, delivery vs reviews, repeat customers, top sellers, delivery time by state |
-| `analysis.py` | Cleans the data in Pandas, answers the same questions, saves charts and every number |
-| `findings_template.md` | Your project write-up. You fill it with your own numbers |
+Using Python, Pandas, Matplotlib, and SQL, the project
+transforms raw transactional data into meaningful
+business insights.
 
-## Important: be honest about what is tested
+## 🎯 Project Objectives
 
-The Python and SQL here were tested on a small made-up dataset with the same columns. They have **not** been run on the real Olist data or against a real MySQL server. Expect to fix a small error or two. That is normal, and fixing them is part of the learning. If something breaks, paste the error to Claude.
+The main objectives are:
 
-## Step 1 – Set up
+1. Analyze monthly sales revenue.
+2. Identify top-performing product categories.
+3. Understand the relationship between delivery delays
+   and customer satisfaction.
+4. Analyze repeat customer purchasing behavior.
+5. Identify top-performing sellers across Brazilian states.
 
-1. Install Python 3.10+ and MySQL 8+ (with MySQL Workbench).
-2. Install the libraries:
-   ```
-   pip install pandas matplotlib sqlalchemy pymysql
-   ```
-3. Download the dataset: search Kaggle for **"Brazilian E-Commerce Public Dataset by Olist"** (owner: olistbr, about 100,000 orders from 2016 to 2018). Unzip it and put the CSV files in a folder called `data` next to these scripts.
-   The license is CC BY-NC-SA 4.0, which is fine for a portfolio project. Credit Olist as the source in your README.
+## 🛠️ Technologies Used
 
-## Step 2 – Explore first (do not skip)
+- Python
+- Pandas
+- Matplotlib
+- SQL
+- MySQL
+- Git & GitHub
+- Visual Studio Code
 
-Before running anything, open two or three CSVs (in Excel or Pandas) and look at the columns. Know what one row means in each table. This is what interviewers check first.
+## 📊 Dataset
 
-## Step 3 – SQL (MySQL)
+Dataset: Brazilian E-Commerce Public Dataset by Olist
 
-1. In MySQL: `CREATE DATABASE olist;`
-2. Open `load_to_mysql.py` and put your MySQL password in `DB_URL`.
-3. Run `python load_to_mysql.py`.
-4. Open `queries.sql` in MySQL Workbench and run the queries **one at a time**. Write down each result.
-5. Try changing each query (another month range, another state). If you can't, you don't understand it yet.
+Source:
+https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
 
-## Step 4 – Pandas
+The dataset contains information about:
 
-1. Run `python analysis.py`.
-2. Read `analysis.py` from top to bottom. Every block has a comment saying what it does.
-3. Compare the Pandas answers with your SQL answers. They should match. If not, find out why. It makes a great interview story.
+- Customers
+- Orders
+- Order items
+- Products
+- Sellers
+- Payments
+- Reviews
+- Delivery timestamps
+- Geographical locations
 
-## Step 5 – Decisions you must make and explain
+## 🔍 Data Analysis Performed
 
-- **Partial months:** the first and last months in the data are often incomplete. Decide whether to drop them and say why.
-- **"Delivered" definition:** both scripts use `order_status = 'delivered'` with a delivery date present.
-- **Revenue definition:** both use the sum of item prices, with freight excluded.
-- **Duplicate reviews:** some orders have several reviews. Both scripts keep the latest one.
-- **Correlation is not causation:** say "late delivery is associated with lower scores", not "causes".
+### 1. Monthly Revenue Analysis
 
-## Step 6 – Write it up and publish
+Calculated monthly revenue from delivered orders.
 
-1. Open `findings_numbers.txt` (created by `analysis.py`) and your SQL results.
-2. Fill in `findings_template.md` with your real numbers and your own words. Save it as `README.md` in your GitHub repo.
-3. Push everything to a GitHub repo: the scripts, the `charts` folder, and the write-up. Do **not** upload the raw CSVs. Link to Kaggle instead.
-4. Send Claude the repo link, the tools you really used, and your 3 to 5 findings with numbers. It will then replace Weatherly on your data analyst resume.
+Revenue is calculated using product prices,
+excluding freight charges.
 
-## Optional upgrade
+### 2. Product Category Analysis
 
-Build a one-page Power BI dashboard from the same tables, but only add Power BI to your resume if you really do it.
+Identified the top 10 product categories
+based on total revenue.
 
-## Interview questions to practise
+### 3. Delivery Performance Analysis
 
-- Why did you pick these five questions?
-- What cleaning did you do, and why?
-- How did you define revenue and a late delivery?
-- What are the limits of this analysis? (One marketplace, 2016 to 2018, no cost data, correlation only.)
-- What would you recommend to the business, and what would you analyse next?
+Calculated:
+
+- Actual delivery duration
+- Delivery delays
+- Percentage of late deliveries
+- Average review scores by delivery delay
+
+### 4. Repeat Customer Analysis
+
+Identified customers who placed multiple orders
+using customer_unique_id.
+
+### 5. Seller Performance Analysis
+
+Identified the top three sellers in each of
+the five highest-revenue seller states.
+
+## 📈 Data Visualizations
+
+### Monthly Revenue
+
+charts/monthly_revenue.png
+
+### Top Product Categories
+
+charts/top_categories.png
+
+### Delivery Delay vs Customer Ratings
+
+charts/review_by_delay.png
+
+## 🧹 Data Cleaning
+
+The project includes:
+
+- Missing-value analysis
+- Filtering delivered orders
+- Removing duplicate reviews
+- Converting timestamps into datetime values
+- Creating delivery duration and delay features
+- Merging multiple datasets
+
+## 📂 Project Structure
+
+Olist-Ecommerce-Data-Analysis/
+│
+├── analysis.py
+├── load_to_mysql.py
+├── queries.sql
+├── README.md
+├── findings_numbers.txt
+│
+└── charts/
+    ├── monthly_revenue.png
+    ├── top_categories.png
+    └── review_by_delay.png
+
+## 🚀 How to Run
+
+### Step 1: Clone the repository
+
+git clone https://github.com/Juned1306/Olist-Ecommerce-Data-Analysis.git
+
+### Step 2: Open the project
+
+cd Olist-Ecommerce-Data-Analysis
+
+### Step 3: Install dependencies
+
+pip install pandas matplotlib
+
+### Step 4: Download the dataset
+
+Download the Olist dataset from Kaggle.
+
+Extract the CSV files into the same directory
+as analysis.py.
+
+### Step 5: Run the analysis
+
+python analysis.py
+
+## 📁 Generated Outputs
+
+The program generates:
+
+- charts/monthly_revenue.png
+- charts/top_categories.png
+- charts/review_by_delay.png
+- findings_numbers.txt
+
+## 💡 Business Applications
+
+This analysis can help an e-commerce company:
+
+- Monitor revenue performance
+- Identify high-performing product categories
+- Understand customer satisfaction
+- Evaluate delivery efficiency
+- Measure repeat purchasing behavior
+- Identify top-performing sellers
+
+## 👨‍💻 Author
+
+Juned Shaikh
+
+GitHub:
+https://github.com/Juned1306
